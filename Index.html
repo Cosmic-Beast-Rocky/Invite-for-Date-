@@ -8,115 +8,124 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Bellota+Text:wght@300;400;700&display=swap');
 
-        *{
-            margin:0; padding:0; box-sizing:border-box;
-            font-family:'Bellota Text', cursive;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Bellota Text', cursive;
         }
 
-        body{
-            background: linear-gradient(135deg, #ffd6e8, #ffb6d9, #ffcce5);
-            background-size: 400% 400%;
-            animation: bgMove 8s infinite alternate;
-            overflow:hidden;
+        body {
+            background: linear-gradient(180deg, #ffd6e8, #ffb6d9, #ffcde6);
+            overflow-x: hidden;
         }
 
-        @keyframes bgMove {
-            0%{background-position:0 0;}
-            100%{background-position:100% 100%;}
+        h1 {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 700;
+            color: #b10052;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-shadow: 0px 3px 6px rgba(255, 0, 128, 0.3);
+            padding: 0 15px;
         }
 
-        .container, .confirmation{
-            width:100%;
-            max-width:420px;
-            margin:auto;
-            text-align:center;
-            padding-top:40px;
+        /* WHITE CARD WITH SOFT GLOW */
+        .card {
+            width: 88%;
+            max-width: 350px;
+            background: white;
+            margin: 0 auto;
+            padding: 15px;
+            border-radius: 18px;
+            box-shadow: 0 0 25px rgba(255, 120, 170, 0.35);
         }
 
-        .confirmation{ display:none; }
-
-        h1{
-            font-size:40px;
-            font-weight:700;
-            color:#b10052;
-            text-shadow:0 3px 6px rgba(255,0,128,0.3);
-            margin-bottom:20px;
+        .gifimg {
+            width: 100%;
+            height: 230px;
+            border-radius: 14px;
+            background-image: url("https://media1.tenor.com/m/UAFrdZCt29YAAAAC/milk-and-mocha-waiting-for-reply.gif");
+            background-size: cover;
+            background-position: center;
         }
 
-        .gifimg, .fix-gifimg{
-            width:300px; height:200px;
-            border-radius:12px;
-            background-size:cover;
-            background-position:center;
-            margin:auto;
+        .fix-gifimg {
+            width: 100%;
+            height: 230px;
+            border-radius: 14px;
+            background-image: url("https://media1.tenor.com/m/2VprHA868S8AAAAC/yummy-desserts-desserts-milk-mocha.gif");
+            background-size: cover;
+            background-position: center;
+            margin-top: 20px;
         }
 
-        .gifimg{
-            background-image:url("https://media1.tenor.com/m/UAFrdZCt29YAAAAC/milk-and-mocha-waiting-for-reply.gif");
+        .answer-box {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
         }
 
-        .fix-gifimg{
-            background-image:url("https://media1.tenor.com/m/2VprHA868S8AAAAC/yummy-desserts-desserts-milk-mocha.gif");
+        .answer {
+            border: 2px solid #b10052;
+            background: white;
+            color: #b10052;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-size: 24px;
+            font-weight: 600;
+            transition: 0.3s;
         }
 
-        .answer-box{
-            margin-top:25px;
-            display:flex;
-            justify-content:center;
-            gap:50px;
+        #yes:hover {
+            color: white;
+            background: #b10052;
+            transform: scale(1.08);
         }
 
-        .answer{
-            width:110px; height:55px;
-            border:none;
-            font-size:25px;
-            font-weight:600;
-            border-radius:12px;
-            background:white;
-            color:#b10052;
-            border:2px solid #b10052;
-            transition:0.3s;
+        #no {
+            position: absolute;
         }
 
-        #yes:hover{
-            background:#b10052;
-            color:white;
-            transform:scale(1.1);
+        #fix {
+            display: block;
+            background: white;
+            color: #b10052;
+            border: 2px solid #b10052;
+            padding: 12px 25px;
+            font-size: 24px;
+            font-weight: 600;
+            border-radius: 12px;
+            margin: 25px auto;
+            transition: 0.3s;
         }
 
-        #no{
-            position:absolute;
+        #fix:hover {
+            background: #b10052;
+            color: white;
         }
 
-        #fix{
-            margin-top:25px;
-            width:260px; height:55px;
-            font-size:24px;
-            background:white;
-            border:2px solid #b10052;
-            border-radius:12px;
-            font-weight:600;
-            color:#b10052;
+        .confirmation {
+            display: none;
+            text-align: center;
         }
 
-        #fix:hover{
-            background:#b10052; color:white;
+        /* HEART RAIN */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: #ff4d88;
+            font-size: 22px;
+            animation: fall 3.2s linear forwards;
+            opacity: 0.9;
         }
 
-        /* Falling hearts */
-        .heart{
-            position:fixed;
-            top:-10px;
-            color:#ff4d88;
-            font-size:20px;
-            animation: fall 3s linear infinite;
-            opacity:0.8;
-        }
-
-        @keyframes fall{
-            to{
-                transform:translateY(110vh);
-                opacity:0;
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
             }
         }
     </style>
@@ -124,72 +133,76 @@
 
 <body>
 
-    <div class="container">
-        <h1>Will you go on a date with me?</h1>
+    <h1>Will you go on a date with me?</h1>
 
+    <div class="card">
         <div class="gifimg"></div>
 
         <div class="answer-box">
-            <button class="answer" id="yes">Yes!!!</button>
+            <button class="answer" id="yes">Yes</button>
             <button class="answer" id="no">No</button>
         </div>
     </div>
 
     <div class="confirmation">
-        <h1>Yayyyyyyyy!!! Finally</h1>
+        <h1>Yayyyyyyyy!!! Finally 💖</h1>
 
-        <div class="fix-gifimg"></div>
+        <div class="card">
+            <div class="fix-gifimg"></div>
+        </div>
 
-        <button class="answer" id="fix">Let's Fix a date</button>
+        <button class="answer" id="fix">Let's Fix a Date</button>
     </div>
+
 
 <script>
     const yes = document.querySelector("#yes");
     const no = document.querySelector("#no");
-    const confirmBox = document.querySelector(".confirmation");
-    const container = document.querySelector(".container");
+    const confirmation = document.querySelector(".confirmation");
+    const cardBox = document.querySelector(".card");
+    const body = document.body;
 
     // HEART RAIN
     setInterval(() => {
-        let heart = document.createElement("div");
-        heart.classList.add("heart");
-        heart.innerHTML = "💖";
-        heart.style.left = Math.random() * window.innerWidth + "px";
-        heart.style.fontSize = (15 + Math.random()*20) + "px";
-        document.body.appendChild(heart);
+        let h = document.createElement("div");
+        h.classList.add("heart");
+        h.innerHTML = "💖";
+        h.style.left = Math.random() * window.innerWidth + "px";
+        h.style.fontSize = (18 + Math.random() * 18) + "px";
+        document.body.appendChild(h);
 
-        setTimeout(() => { heart.remove(); }, 3000);
-    }, 300);
+        setTimeout(() => h.remove(), 3000);
+    }, 280);
 
-    // CONFETTI (simple sparkles)
+    // SPARKLES / CONFETTI
     function sparkles(x, y) {
-        for (let i = 0; i < 20; i++){
+        for (let i = 0; i < 25; i++) {
             let spark = document.createElement("div");
             spark.innerHTML = "✨";
             spark.style.position = "fixed";
             spark.style.left = x + "px";
             spark.style.top = y + "px";
-            spark.style.fontSize = (12 + Math.random()*10) + "px";
+            spark.style.fontSize = (12 + Math.random() * 12) + "px";
             spark.style.opacity = 1;
             spark.style.transition = "1s";
             spark.style.transform =
-                `translate(${(Math.random()*200)-100}px, ${(Math.random()*200)-100}px)`;
+                `translate(${(Math.random()*220)-110}px, ${(Math.random()*220)-110}px)`;
 
-            document.body.appendChild(spark);
+            body.appendChild(spark);
 
-            setTimeout(() => { spark.style.opacity = 0 }, 50);
-            setTimeout(() => { spark.remove() }, 1100);
+            setTimeout(() => spark.style.opacity = 0, 50);
+            setTimeout(() => spark.remove(), 1100);
         }
     }
 
     // YES BUTTON
     yes.addEventListener("click", (e) => {
         sparkles(e.clientX, e.clientY);
-        container.style.display = "none";
-        confirmBox.style.display = "block";
+        document.querySelector(".card").style.display = "none";
+        confirmation.style.display = "block";
     });
 
-    // NO BUTTON - IMPOSSIBLE MODE
+    // NO BUTTON (IMPOSSIBLE MODE, ALWAYS ESCAPES)
     no.addEventListener("mouseover", (e) => {
         let x = Math.random() * (window.innerWidth - 100);
         let y = Math.random() * (window.innerHeight - 100);
@@ -199,8 +212,9 @@
         sparkles(x, y);
     });
 
+    // FIX DATE BUTTON
     document.getElementById("fix").addEventListener("click", function(){
-        window.location = 
+        window.location =
         "https://wa.me/919309993690?text=chal%20date%20vr%20jau%20baby%20%F0%9F%92%96%F0%9F%AB%B0%F0%9F%8F%BB%0A%F0%9F%93%85%20Date%3A-%0A%E2%8F%B0%20Time%3A-";
     });
 </script>
